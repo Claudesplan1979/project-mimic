@@ -40,6 +40,7 @@ static int save(Mimic *m, const char *path)
 {
     char bak[1024];
     snprintf(bak, sizeof bak, "%s.bak", path);
+    remove(bak);                            /* (Windows rename will not replace) */
     rename(path, bak);                      /* keep one previous version */
     if (mimic_save(m, path)) { fprintf(stderr, "save failed: %s\n", path); return 1; }
     return 0;

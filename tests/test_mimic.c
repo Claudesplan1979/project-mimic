@@ -8,11 +8,22 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
-#define _GNU_SOURCE
 #include <string.h>
+#include <ctype.h>
 #include "mm_internal.h"
 
 static int fails = 0, passes = 0;
+
+/* case-insensitive substring test (portable: no strcasestr) */
+static int has_word_ci(const char *hay, const char *needle)
+{
+    size_t n = strlen(needle), i, j;
+    for (i = 0; hay[i]; i++) {
+        for (j = 0; j < n && hay[i + j] && tolower((unsigned char)hay[i + j]) == tolower((unsigned char)needle[j]); j++) ;
+        if (j == n) return 1;
+    }
+    return 0;
+}
 static char out[65536];
 
 static void result(const char *name, int ok, const char *fmt, double a, double b)
@@ -161,7 +172,7 @@ int main(void)
         for (t = 0; t < 5; t++) {
             char topic[64]; snprintf(topic, sizeof topic, "%s", T[t]);
             mimic_generate(m, topic, 4, out, sizeof out);
-            if (strcasestr(out, T[t])) on++; else printf("    (off-topic for %s: %.120s)\n", T[t], out);
+            if (has_word_ci(out, T[t])) on++; else printf("    (off-topic for %s: %.120s)\n", T[t], out);
         }
         result("10 generated stories stay on the requested topic", on == 5, "%.0f of %.0f stories mention their topic", on, 5);
         mimic_destroy(m);

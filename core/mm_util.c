@@ -276,3 +276,32 @@ void sv_add_scaled(SVec *acc, const SVec *b, float s, int maxn)
     }
     free(acc->f); acc->f = r; acc->n = n;
 }
+
+#ifdef _WIN32
+/* POSIX getline for C libraries that lack it (MinGW / MSVCRT) */
+ssize_t mm_getline(char **line, size_t *cap, FILE *f)
+{
+    size_t n = 0; int c;
+    if (!*line || !*cap) { *cap = 256; *line = malloc(*cap); if (!*line) return -1; }
+    while ((c = fgetc(f)) != EOF) {
+        if (n + 2 > *cap) { char *p = realloc(*line, *cap * 2); if (!p) return -1; *line = p; *cap *= 2; }
+        (*line)[n++] = (char)c;
+        if (c == '\n') break;
+    }
+    if (!n) return -1;
+    (*line)[n] = 0;
+    return (ssize_t)n;
+}
+
+char *mm_strtok_r(char *s, const char *delim, char **save)
+{
+    char *end;
+    if (!s) s = *save;
+    s += strspn(s, delim);
+    if (!*s) { *save = s; return NULL; }
+    end = s + strcspn(s, delim);
+    if (*end) *end++ = 0;
+    *save = end;
+    return s;
+}
+#endif

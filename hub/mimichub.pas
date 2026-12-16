@@ -18,7 +18,9 @@ program MimicHub;
 {$mode objfpc}{$H+}
 
 uses
-  SysUtils, Classes, StrUtils, termio, MimicAPI;
+  {$IFDEF UNIX} termio, {$ENDIF}
+  {$IFDEF WINDOWS} Windows, {$ENDIF}
+  SysUtils, Classes, StrUtils, MimicAPI;
 
 const
   HUBVER = 'CONTROL HUB 2.0';
@@ -699,14 +701,33 @@ end;
 {  main                                                               }
 { ------------------------------------------------------------------ }
 
+{$IFDEF WINDOWS}
+{ Windows 10+ consoles understand the screen-clearing escape codes once
+  "virtual terminal processing" is switched on; title the window too. }
+procedure EnableAnsi;
+var H: THandle; Mode: DWORD;
+begin
+  H := GetStdHandle(STD_OUTPUT_HANDLE);
+  if GetConsoleMode(H, Mode) then SetConsoleMode(H, Mode or $0004);
+  SetConsoleTitle('PROJECT MIMIC - Control Hub');
+end;
+{$ENDIF}
+
 procedure Setup;
 var Exe: string;
 begin
   Home := GetEnvironmentVariable('MIMIC_HOME');
   if Home = '' then
   begin
-    Exe := ExpandFileName(ExtractFilePath(ParamStr(0)) + '..');
-    if DirectoryExists(Exe + '/training') then Home := Exe else Home := GetCurrentDir;
+    { the program's own folder (Windows package), its parent (bin/ in the
+      source tree), or the current directory }
+    Exe := ExpandFileName(ExtractFilePath(ParamStr(0)));
+    if DirectoryExists(IncludeTrailingPathDelimiter(Exe) + 'training') then Home := Exe
+    else
+    begin
+      Exe := ExpandFileName(ExtractFilePath(ParamStr(0)) + '..');
+      if DirectoryExists(IncludeTrailingPathDelimiter(Exe) + 'training') then Home := Exe else Home := GetCurrentDir;
+    end;
   end;
   Home := IncludeTrailingPathDelimiter(Home);
   ProfileDir := Home + 'profiles/';
@@ -715,7 +736,13 @@ begin
   TrainDir := Home + 'training/';
   ForceDirectories(BackupDir);
   ForceDirectories(ExpDir);
+  {$IFDEF UNIX}
   Fancy := IsATTY(StdInputHandle) = 1;
+  {$ENDIF}
+  {$IFDEF WINDOWS}
+  Fancy := GetFileType(GetStdHandle(STD_INPUT_HANDLE)) = FILE_TYPE_CHAR;
+  if Fancy then EnableAnsi;
+  {$ENDIF}
 end;
 
 var

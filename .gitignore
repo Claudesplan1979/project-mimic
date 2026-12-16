@@ -5,3 +5,4 @@ profiles/*
 experiments/*
 !experiments/.gitkeep
 *.tmp
+build-win/

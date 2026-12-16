@@ -114,6 +114,9 @@ int mimic_save(Mimic *m, const char *path)
     }
     fprintf(f, "END\n");
     if (fclose(f)) return -1;
+#ifdef _WIN32
+    remove(path);                     /* Windows rename will not replace a file */
+#endif
     return rename(tmp, path) ? -1 : 0;
 }
 

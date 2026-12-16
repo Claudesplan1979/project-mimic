@@ -18,7 +18,21 @@ small documented interface (`core/mimic.h`).
                                        └─ storage / training / tests (mm_store.c)
 ```
 
-## Quick start
+## Windows: run it in 4 steps (no installing)
+
+1. On the GitHub page, click the green **Code** button, then **Download ZIP**.
+2. Open your Downloads folder, right-click the ZIP and choose **Extract All...**, then **Extract**.
+   (Don't run it from inside the ZIP. It needs to be extracted first.)
+3. Open the extracted folder, then the **`windows`** folder.
+4. Double-click **`mimichub.exe`**.
+
+If Windows shows "Windows protected your PC", click **More info**, then
+**Run anyway**. Windows says this for any program that isn't from a big publisher.
+
+In the hub, press **P** then Enter, then **N** then Enter, to make your
+first mind. Type a key and press **Enter** for every menu choice.
+
+## Linux / macOS: build from source
 
 ```sh
 make            # C core, console 'mimic', Pascal hub (needs fpc), test battery
@@ -127,6 +141,8 @@ hub/        Pascal control hub and its binding unit
 training/   starter packs, an evaluation set, curricula
 tests/      the experimental test battery
 docs/       ARCHITECTURE.md  TRAINING.md  EXPERIMENTS.md
+windows/    ready-to-run Windows programs: mimichub.exe, mimic.dll, mimic.exe
+tools/      build-windows.sh (rebuilds windows/ from Linux)
 profiles/   your trained minds, journals, versioned backups (not in git)
 experiments/ bench trial logs and CATALOG.TXT (not in git)
 ```

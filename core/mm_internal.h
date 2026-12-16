@@ -21,6 +21,16 @@
 #include <stdio.h>
 #include "mimic.h"
 
+/* ---- portability: the core builds with any C99 compiler on Unix and,
+ *      through MinGW, on Windows (where a few POSIX routines are missing) */
+#ifdef _WIN32
+#include <sys/types.h>
+ssize_t mm_getline(char **line, size_t *cap, FILE *f);
+char   *mm_strtok_r(char *s, const char *delim, char **save);
+#define getline  mm_getline
+#define strtok_r mm_strtok_r
+#endif
+
 #define MM_VERSION   "MIMIC-79 core r2.0"
 #define MM_FILEMAGIC "MIMIC-BRAIN 2"
 #define MM_SENSE_N   8          /* sensory buffer depth (raw inputs)     */

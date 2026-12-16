@@ -1,0 +1,33 @@
+# Verifies MIMIC on a real Windows machine:
+#   1. builds the C core natively with MinGW and runs the test battery
+#   2. smoke-tests the shipped programs in windows/ (console + control hub)
+name: windows
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test battery (native MinGW build)
+        run: |
+          gcc -O2 -std=gnu99 -Icore -o test_mimic.exe tests/test_mimic.c core/mm_util.c core/mm_brain.c core/mm_memory.c core/mm_mind.c core/mm_store.c -lm
+          ./test_mimic.exe
+      - name: Shipped console program
+        run: |
+          ./windows/mimic.exe new profiles/ci.mim "Old Tom" storyteller
+          ./windows/mimic.exe train profiles/ci.mim training/storyteller.txt
+          ./windows/mimic.exe ask profiles/ci.mim tell me a story about a dragon | tee out.txt
+          grep -qi dragon out.txt
+      - name: Shipped control hub (scripted)
+        run: |
+          printf 'P\nN\nwin\n2\nProfessor Ivy\nY\n\n1\nwhat is gravity\nare you real?\n/back\n7\n1\n20\n\nS\nQ\n' | ./windows/mimichub.exe | tee hub.txt
+          grep -q "Gravity is" hub.txt
+          grep -q "HABITUATION OBSERVED" hub.txt
+          test -f profiles/win.mim
+          test -f experiments/CATALOG.TXT
+          echo "HUB OK"
