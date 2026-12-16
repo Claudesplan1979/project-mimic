@@ -1,0 +1,7 @@
+bin/
+core/*.o
+profiles/*
+!profiles/.gitkeep
+experiments/*
+!experiments/.gitkeep
+*.tmp

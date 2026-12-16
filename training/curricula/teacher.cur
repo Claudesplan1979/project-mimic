@@ -1,0 +1,9 @@
+# CURRICULUM: science teacher
+# instructions: train <file> [times] | eval <file> | sleep | tune
+eval  training/teacher_science_eval.txt
+train training/teacher_science.txt
+eval  training/teacher_science_eval.txt
+train training/teacher_science.txt 2
+sleep
+tune
+eval  training/teacher_science_eval.txt

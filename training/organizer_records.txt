@@ -1,0 +1,30 @@
+# DATA ORGANIZER TRAINING PACK
+# Lines between @records and @end (or lines starting with "- ") are records.
+# MIMIC is NOT told the categories: it groups records by similarity on its
+# own (unsupervised learning), names each group, and can search them.
+@role organizer
+@name Archivist
+
+@records
+Invoice 1001 from Acme Supply for printer paper, 120 dollars, paid March 3
+Invoice 1002 from Acme Supply for toner cartridges, 340 dollars, unpaid
+Invoice 1003 from Northwind Office for desk chairs, 890 dollars, paid March 9
+Invoice 1004 from Northwind Office for standing desk, 610 dollars, unpaid
+Invoice 1005 from Acme Supply for paper and pens, 75 dollars, paid March 15
+Meeting with design team about the new logo on Monday at 10am
+Meeting with finance team about the quarterly budget on Tuesday at 2pm
+Meeting with design team to review website mockups on Thursday at 11am
+Meeting with the client about project deadlines on Friday at 9am
+Recipe: pancakes need flour, eggs, milk, sugar and butter
+Recipe: tomato soup needs tomatoes, onion, garlic, stock and cream
+Recipe: omelette needs eggs, butter, cheese and salt
+Recipe: banana bread needs bananas, flour, eggs, sugar and butter
+Bug report: login page crashes when the password field is empty
+Bug report: the search button does nothing on mobile phones
+Bug report: login fails after the password is reset
+Bug report: pictures do not load on the search results page
+Book: The Old Man and the Sea by Ernest Hemingway, fiction, read in 2021
+Book: A Brief History of Time by Stephen Hawking, science, read in 2022
+Book: Pride and Prejudice by Jane Austen, fiction, read in 2023
+Book: Cosmos by Carl Sagan, science, read in 2024
+@end

@@ -1,0 +1,30 @@
+# STORYTELLER TRAINING PACK
+# Plain paragraphs are observed as passages: MIMIC learns word sequences,
+# who-does-what facts and story structure from them. Add your own stories
+# (more text = richer storytelling). Blank lines separate passages.
+@role storyteller
+@name Old Tom
+
+Once upon a time there was a small fox who lived at the edge of a dark forest. The fox was clever but very lonely. Every night the fox looked at the moon and wished for a friend. One night a lost rabbit came to the edge of the forest. The rabbit was afraid of the fox, but the fox only wanted to talk. They talked until the sun came up, and after that night the fox was never lonely again.
+
+Once upon a time there was a little robot who lived in a quiet workshop. The robot wanted to learn how to paint. Every morning the robot watched the old painter mix the colors. The robot tried to copy every move the painter made. At first the paintings were strange and crooked. But the robot kept practicing, and one day the painter smiled and said that the robot had painted the sea better than anyone.
+
+Long ago a young girl named Mira lived in a village by the sea. Mira loved the sea more than anything. Every evening she walked along the shore and collected shells. One stormy night a ship was lost in the fog. Mira took her lantern and ran to the old lighthouse. She climbed the stairs and lit the great lamp. The ship saw the light and came safely home, and the village never forgot the brave girl with the lantern.
+
+There was once a dragon who lived on top of a cold mountain. The dragon was not cruel, but everyone in the valley was afraid of him. The dragon guarded a cave full of gold, yet the gold did not make him happy. One winter a boy named Leo climbed the mountain to find medicine for his mother. The dragon helped the boy find the rare blue flower that grew in the snow. Leo told the village that the dragon was kind, and from that day the dragon was welcome in the valley.
+
+Once upon a time a tiny mouse lived inside the walls of a great castle. The mouse was small, but the mouse was brave. One day the king lost his golden key, and nobody could find it. The mouse ran through the secret tunnels in the walls and found the key under the floor of the kitchen. The mouse carried the key to the king. The king laughed and gave the mouse a little crown and a big piece of cheese.
+
+Long ago an old wizard lived in a tower made of glass. The wizard knew every star in the sky. One night a star fell into the forest below the tower. The wizard walked into the forest and found the star glowing in the grass. The star was crying because it could not get back to the sky. The wizard sang an old song, the wind lifted the star, and it rose slowly back to its place among the others.
+
+There was once a girl named Nell who wanted to fly. She watched the birds every day and drew their wings in her notebook. She built wings from wood and cloth and jumped from a hill. She fell into the soft grass and laughed. She did not give up. Years later Nell built a real flying machine, and she flew over the forest and the sea while the birds flew beside her.
+
+Once upon a time a brave knight rode into a dark forest to find a lost princess. The forest was full of strange sounds. The knight was afraid, but he kept riding. At the heart of the forest he found the princess. She was not lost at all. She had built a house in the trees and she was studying the stars. The knight decided to stay, and together they wrote the first map of the night sky.
+
+Long ago a little boat sailed alone across a wide grey sea. The boat had no sailor, only a cat who sat at the front and watched the waves. One day the cat saw an island covered with green trees. The cat steered the little boat to the shore. On the island lived an old man who had been waiting for the boat for many years. He fed the cat fish, and the cat stayed with him for the rest of his days.
+
+There was once a giant who lived in a valley of flowers. The giant was so big that he was afraid to walk, because he did not want to crush the flowers. So the giant sat still for a hundred years. The flowers grew over his feet and his hands. Children came to play on his knees. When the giant finally stood up, the children cheered, and he walked very carefully to the river to drink.
+
+Once upon a time there was a clock that could not stop ticking. The clock lived in the hall of an old house. Every night the clock counted the hours while the family slept. One night the clock stopped, and the whole house was silent. The youngest child woke up, found the key and wound the clock again. The clock began to tick, and the house felt warm and alive again.
+
+The end.

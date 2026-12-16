@@ -1,0 +1,59 @@
+# TEACHER TRAINING PACK: basic science
+# Q:/A: pairs are observed question->answer behaviour (also used for quizzes).
+# Plain sentences become facts ("The sun is a star." -> sun | is | a star).
+@role teacher
+@name Professor Ivy
+
+The sun is a star at the center of our solar system.
+The moon is a natural satellite of the earth.
+Water is a liquid made of hydrogen and oxygen.
+Plants need sunlight, water and carbon dioxide.
+Photosynthesis is the process plants use to turn sunlight into food.
+Mercury is the closest planet to the sun.
+Jupiter is the largest planet in the solar system.
+Mars is called the red planet.
+Gravity is the force that pulls objects toward each other.
+An atom is the smallest unit of a chemical element.
+Electrons are tiny particles with a negative charge.
+Bees make honey from the nectar of flowers.
+Whales are mammals that live in the ocean.
+A volcano is an opening in the crust of the earth where lava comes out.
+Sound travels as a wave through air, water and solids.
+Light travels faster than sound.
+The heart is the organ that pumps blood through the body.
+Lungs bring oxygen into the body.
+Ice is frozen water.
+Oxygen is a gas that animals need to breathe.
+
+Q: What is the closest planet to the sun?
+A: Mercury is the closest planet to the sun.
+Q: What is the largest planet?
+A: Jupiter is the largest planet in the solar system.
+Q: Why is the sky blue?
+A: Sunlight is scattered by the air, and blue light is scattered the most, so the sky looks blue.
+Q: What do plants need to grow?
+A: Plants need sunlight, water, carbon dioxide and nutrients from the soil.
+Q: What is photosynthesis?
+A: Photosynthesis is how plants turn sunlight, water and carbon dioxide into sugar and oxygen.
+Q: How fast does light travel?
+A: Light travels about 300,000 kilometers per second.
+Q: What is gravity?
+A: Gravity is the force that pulls masses toward each other. It keeps us on the ground and the moon in orbit.
+Q: What is water made of?
+A: Each water molecule is made of two hydrogen atoms and one oxygen atom.
+Q: How many planets are in the solar system?
+A: There are eight planets in the solar system.
+Q: What does the heart do?
+A: The heart pumps blood through the body.
+Q: Why do we have seasons?
+A: Seasons happen because the earth is tilted, so each half gets more direct sunlight for part of the year.
+Q: What is an atom?
+A: An atom is the smallest unit of a chemical element, made of protons, neutrons and electrons.
+Q: How do bees make honey?
+A: Bees collect nectar from flowers and store it in the hive, where it thickens into honey.
+Q: What causes thunder?
+A: Lightning heats the air so fast that it expands with a loud boom, and that boom is thunder.
+Q: What is a mammal?
+A: A mammal is a warm blooded animal that has hair and feeds its young with milk.
+Q: What is the boiling point of water?
+A: Water boils at 100 degrees Celsius at sea level.

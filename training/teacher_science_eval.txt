@@ -1,0 +1,35 @@
+# EVALUATION SET for teacher_science.txt
+# Questions are REWORDED from the training pack to test generalisation,
+# not memorisation. U: lines are unfamiliar questions MIMIC should decline.
+Q: which planet is nearest to the sun?
+A: Mercury
+Q: tell me the biggest planet
+A: Jupiter
+Q: why does the sky look blue
+A: blue light is scattered the most
+Q: what do plants need in order to grow
+A: sunlight water carbon dioxide
+Q: explain photosynthesis to me
+A: plants turn sunlight water and carbon dioxide into sugar and oxygen
+Q: how quickly does light move
+A: 300,000 kilometers per second
+Q: what is water made from
+A: two hydrogen atoms and one oxygen atom
+Q: how many planets does the solar system have
+A: eight planets
+Q: what is the job of the heart
+A: pumps blood
+Q: why are there seasons
+A: the earth is tilted
+Q: what makes thunder
+A: lightning heats the air
+Q: at what temperature does water boil
+A: 100 degrees Celsius
+Q: what is the sun?
+A: a star
+Q: what is ice?
+A: frozen water
+U: who won the football match yesterday
+U: how do I fix a flat bicycle tire
+U: what is the capital of Peru
+U: can you recommend a good restaurant
