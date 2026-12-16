@@ -134,13 +134,16 @@ int main(void)
         before = eval_pct(m, "training/teacher_science_eval.txt", NULL);
         mimic_sleep(m, out, sizeof out);
         after = eval_pct(m, "training/teacher_science_eval.txt", NULL);
-        mimic_save(m, "/tmp/mimic_test_brain.mim");
-        m2 = mimic_load("/tmp/mimic_test_brain.mim");
+        {
+            int rc = mimic_save(m, "mimic_test_brain.tmp");
+            m2 = mimic_load("mimic_test_brain.tmp");
+            if (rc || !m2) printf("    (save returned %d, load %s)\n", rc, m2 ? "ok" : "FAILED");
+        }
         loaded = m2 ? eval_pct(m2, "training/teacher_science_eval.txt", NULL) : -1;
         result("7a retains knowledge through consolidation", after >= before - 7.2, "before %.1f%%  after sleep %.1f%%", before, after);
         result("7b retains knowledge through save/load", loaded == after, "after sleep %.1f%%  reloaded %.1f%%", after, loaded);
         mimic_destroy(m); if (m2) mimic_destroy(m2);
-        remove("/tmp/mimic_test_brain.mim");
+        remove("mimic_test_brain.tmp");
     }
     /* 8. recovery from incomplete information */
     {
@@ -179,11 +182,11 @@ int main(void)
     }
     /* 11. persona: consent enforced, self-model adopted, honesty protected */
     {
-        FILE *f = fopen("/tmp/mimic_noconsent.txt", "w"); Mimic *m; int okc, oki, okh;
+        FILE *f = fopen("mimic_noconsent.tmp", "w"); Mimic *m; int okc, oki, okh;
         fputs("@persona Sam\nBob: hi Sam\nSam: Hello Bob, I am Sam.\n", f); fclose(f);
-        m = trained("/tmp/mimic_noconsent.txt", "persona");
+        m = trained("mimic_noconsent.tmp", "persona");
         okc = m->nas == 0;
-        mimic_destroy(m); remove("/tmp/mimic_noconsent.txt");
+        mimic_destroy(m); remove("mimic_noconsent.tmp");
         m = trained("training/persona_example.txt", "persona");
         mimic_respond(m, "where do you live", out, sizeof out); oki = strstr(out, "I live in Valparaiso") != NULL;
         mimic_self_tune(m, out, sizeof out);
